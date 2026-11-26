@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hướng Học – Định hướng và cách học tập hiệu quả</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap">
+<style>
+:root{--bg:#f2f7f5;--ink:#10272b;--mut:#4d6468;--card:#fff;--ln:#d6e4e0;--h:168;--acc:hsl(var(--h) 72% 33%);--acc2:hsl(calc(var(--h) + 40) 80% 45%);--p:0;--hp:0;--mx:0;--my:0;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a1d;--ink:#e8f4f1;--mut:#9db7b3;--card:#12282c;--ln:#25403f}}
+:root[data-theme="dark"]{--bg:#0b1a1d;--ink:#e8f4f1;--mut:#9db7b3;--card:#12282c;--ln:#25403f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+html.fine,html.fine *{cursor:none!important}
+.floor{position:fixed;left:-20%;right:-20%;bottom:0;height:62vh;z-index:-1;pointer-events:none;background:linear-gradient(var(--ln) 1px,transparent 1px) 0 calc(var(--p)*1400px)/100% 56px,linear-gradient(90deg,var(--ln) 1px,transparent 1px) 0 0/56px 100%;transform:perspective(520px) rotateX(64deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* nav */
+nav{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;width:min(1120px,calc(100% - 24px));display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:16px;background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--ln);box-shadow:0 10px 30px -14px hsl(var(--h) 70% 30%/.45);z-index:50;white-space:nowrap;transform:translateX(-50%) perspective(700px) rotateX(calc(var(--v,0)*1deg));transition:width .55s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+nav.s{width:min(700px,calc(100% - 24px))}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;overflow:hidden;letter-spacing:-.02em}
+.brand svg,.fl svg{width:34px;height:34px;flex:none;color:var(--acc);transition:transform .7s cubic-bezier(.3,1.4,.4,1)}
+.brand:hover svg{transform:rotate(360deg) scale(1.12)}
+.brand b{max-width:140px;transition:max-width .5s,opacity .4s}
+nav.s .brand b{max-width:0;opacity:0}
+.links{display:flex;gap:4px;margin-left:auto;position:relative}
+.links a{position:relative;z-index:1;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;color:var(--mut);text-decoration:none;font-weight:500;font-size:14.5px;transition:color .3s,transform .3s}
+.links a:hover{color:var(--ink);transform:translateY(-2px)}
+.links a.act{color:#fff}
+.ind{position:absolute;top:0;left:0;height:100%;border-radius:12px;background:var(--acc);transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s,background .3s}
+.bar{position:absolute;left:16px;right:16px;bottom:-1px;height:2px;border-radius:2px;background:var(--acc2);transform-origin:left;transform:scaleX(var(--p))}
+@media(max-width:760px){.links a span,.brand b{display:none}.links a{padding:10px 12px}}
+/* cursor */
+#cur{position:fixed;left:0;top:0;width:36px;height:36px;z-index:99;pointer-events:none;color:var(--acc);display:none;filter:drop-shadow(0 4px 8px hsl(var(--h) 60% 30%/.35))}
+.fine #cur{display:block}
+#cur svg{width:100%;height:100%}
+.tr{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--acc2);pointer-events:none;z-index:98;animation:tr .7s forwards}
+@keyframes tr{to{transform:translate(var(--dx,0),var(--dy,16px)) scale(0);opacity:0}}
+/* pages */
+.page{display:none;padding:118px 20px 40px;max-width:1120px;margin:auto}
+.page.on{display:block;animation:pg .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes pg{from{opacity:0;transform:perspective(1000px) rotateX(10deg) translateY(40px)}}
+h1{font-size:clamp(34px,5.4vw,62px);line-height:1.08;letter-spacing:-.035em;font-weight:800}
+h2{font-size:clamp(26px,3.6vw,40px);line-height:1.15;letter-spacing:-.025em;font-weight:800;margin-bottom:14px}
+h3{font-size:19px;line-height:1.3;margin-bottom:8px}
+p{color:var(--mut);max-width:62ch}
+section{margin:84px 0}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;min-height:80vh;margin-top:0}
+.hero p{margin:20px 0 28px;font-size:18px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:13px 22px;border-radius:14px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;transition:transform .3s,box-shadow .3s;margin:0 8px 8px 0;border:1px solid transparent;font:inherit;font-weight:600}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 26px -12px var(--acc)}
+.btn.o{background:none;color:var(--ink);border-color:var(--ln)}
+.stage{perspective:1100px;height:440px;display:grid;place-items:center}
+.dev{position:relative;width:min(360px,86%);height:290px;transform-style:preserve-3d;transform:rotateX(calc(58deg - var(--hp)*50deg - var(--my)*7deg)) rotateY(calc(var(--mx)*14deg - var(--hp)*10deg)) rotateZ(calc(-20deg + var(--hp)*20deg));transition:transform .15s linear}
+.ly{position:absolute;border-radius:22px;background:var(--card);border:1px solid var(--ln);box-shadow:0 34px 50px -34px hsl(var(--h) 70% 25%/.6);padding:18px;overflow:hidden}
+.l1{inset:0}
+.l2{inset:60px -34px -34px 70px;transform:translateZ(calc(40px + var(--hp)*50px));background:var(--acc);color:#fff;border-radius:30px 22px 22px 22px}
+.l3{inset:-34px 110px 200px -34px;transform:translateZ(calc(90px + var(--hp)*70px));border-radius:22px 22px 22px 8px}
+.ly b{font-size:34px;font-weight:800;display:block;line-height:1.1}.ly small{color:inherit;opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:24px}
+.card:nth-child(even){border-radius:20px 20px 20px 6px}
+.card p{font-size:15px}
+.ico{width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);display:grid;place-items:center;margin-bottom:14px}
+.ico svg{width:24px;height:24px}
+.stats{display:flex;gap:34px;flex-wrap:wrap}.stats b{font-size:30px;font-weight:800;display:block;line-height:1.1}.stats span{font-size:14px;color:var(--mut)}
+.rv{opacity:0;transform:perspective(900px) rotateX(16deg) translateY(40px) translateZ(-60px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.mq{overflow:hidden;border-block:1px solid var(--ln);padding:14px 0;margin:70px 0}
+.mq div{display:flex;gap:46px;width:max-content;animation:mq 30s linear infinite;font-weight:800;font-size:24px;color:var(--ln);letter-spacing:-.02em}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tl{border-left:2px solid var(--ln);padding-left:26px;display:grid;gap:22px;margin-left:8px}
+.tl .card{position:relative}
+.tl .card:before{content:"";position:absolute;left:-36px;top:28px;width:18px;height:18px;border-radius:50%;background:var(--acc);border:4px solid var(--bg)}
+.tl small,.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);margin-bottom:6px}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;align-items:end}
+.cal label{display:block;font-weight:600;font-size:14px}
+.cal input{width:100%;accent-color:var(--acc)}
+.out{font-size:44px;font-weight:800;letter-spacing:-.03em;color:var(--acc)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{padding:10px 16px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--ink);font:inherit;font-weight:500;transition:.3s}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pn{display:none}.pn.on{display:block;animation:pg .6s}
+.pn ul{padding-left:20px;color:var(--mut)}.pn li{margin:6px 0}
+.pomo{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.pomo svg{width:150px;height:150px;transform:rotate(-90deg)}
+.pomo circle{fill:none;stroke-width:9;stroke-linecap:round}
+#tm{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums}
+details{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px 20px;margin-bottom:10px;transition:.3s}
+details[open]{border-color:var(--acc)}summary{font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}
+details p{margin-top:8px}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--ln)}.ck input{accent-color:var(--acc);width:20px;height:20px;margin-top:4px}
+.pb{height:10px;border-radius:6px;background:var(--ln);overflow:hidden;margin:12px 0}.pb i{display:block;height:100%;width:0;background:var(--acc);transition:width .5s}
+.cta{background:var(--acc);color:#fff;border-radius:28px;padding:48px 32px}.cta p{color:#e6f6f2}.cta .btn{background:#fff;color:var(--acc)}
+footer{border-top:1px solid var(--ln);padding:48px 20px calc(30px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 70%,transparent)}
+.fi{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+@media(max-width:760px){.fi{grid-template-columns:1fr 1fr}.fi>:first-child{grid-column:1/-1}}
+.fl{display:flex;gap:12px;align-items:center;font-weight:800;font-size:24px;text-decoration:none;color:var(--ink)}
+.fl svg{width:54px;height:54px}.fl:hover svg{transform:rotate(360deg) scale(1.2)}
+footer h4{margin-bottom:10px}footer a{display:block;color:var(--mut);text-decoration:none;padding:3px 0;transition:.25s}footer a.fl{color:var(--ink)}footer a:hover{color:var(--acc);transform:translateX(4px)}
+.cp{max-width:1120px;margin:30px auto 0;color:var(--mut);font-size:14px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.aur{position:fixed;z-index:-2;width:46vw;height:46vw;border-radius:50%;filter:blur(80px);opacity:.3;pointer-events:none;background:hsl(var(--h) 80% 60%);transform:translate(calc(var(--mx)*40px),calc(var(--p)*-260px))}
+.aur.a{left:-14vw;top:-10vh}.aur.b{right:-12vw;top:30vh;background:hsl(calc(var(--h) + 70) 80% 62%);transform:translate(calc(var(--mx)*-50px),calc(var(--p)*200px))}
+#ring{position:fixed;left:0;top:0;width:44px;height:44px;border-radius:50%;border:2px solid var(--acc);z-index:98;pointer-events:none;display:none;opacity:.5;transition:width .3s,height .3s,border-radius .3s,background .3s,opacity .3s}
+.fine #ring{display:block}#ring.h{width:80px;height:80px;background:color-mix(in srgb,var(--acc) 14%,transparent);opacity:1}#ring.k{width:96px;height:96px;border-radius:28px;opacity:1}#ring.t{width:5px;height:64px;border-radius:4px;background:var(--acc);border-color:transparent;opacity:.8}
+.ch{display:inline-block;transform-origin:50% 100%;animation:ch .9s cubic-bezier(.2,.9,.2,1) backwards;animation-delay:calc(var(--i)*28ms);transition:transform .25s,color .25s}
+@keyframes ch{from{opacity:0;transform:perspective(500px) rotateX(-90deg) translateY(30px)}}
+.rv:not(.in) .ch{animation-play-state:paused}
+.ch:hover{transform:translateY(-8px) rotate(-4deg);color:var(--acc)}.wd{display:inline-block;white-space:nowrap}
+.card{position:relative;transition:border-color .3s,box-shadow .3s}.card:hover{border-color:var(--acc);box-shadow:0 18px 40px -26px var(--acc)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(240px circle at var(--gx,50%) var(--gy,50%),color-mix(in srgb,var(--acc) 18%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}.card:hover::after{opacity:1}
+.stage{position:relative}.fl3{position:absolute;width:42px;height:42px;padding:9px;border-radius:14px;background:var(--card);border:1px solid var(--ln);color:var(--acc);animation:fl 5s ease-in-out infinite alternate;transform:translate(calc(var(--mx)*var(--d)*1px),calc(var(--my)*var(--d)*1px))}
+@keyframes fl{to{margin-top:-16px}}
+.fig{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--card);border:1px solid var(--ln);transition:border-radius .5s}.fig svg{width:100%;height:100%;display:block;transition:transform .9s cubic-bezier(.2,.8,.2,1)}.fig:hover svg{transform:scale(1.14) rotate(-2deg)}.fig:hover{border-radius:70px 24px 70px 24px}
+.fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 18px;background:linear-gradient(transparent,var(--bg));font-weight:600;transform:translateY(40%);opacity:0;transition:.5s}.fig:hover figcaption{transform:none;opacity:1}
+.mx4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.mx4 .card h3{display:flex;gap:8px;align-items:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M16 5.5 22.5 25 16 20.6 9.5 25Z" fill="#fff"/><circle cx="16" cy="15" r="2" fill="currentColor"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 4 3 3 0 0 0 5 1V5a2 2 0 0 0-2-1Z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 4 3 3 0 0 1-5 1V5a2 2 0 0 1 2-1Z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19V5M9 8h6"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/></symbol>
+</svg>
+<canvas id="bg"></canvas><i class="aur a"></i><i class="aur b"></i><div class="floor"></div>
+<div id="ring"></div><div id="cur"><svg><use href="#logo"/></svg></div>
+
+<nav id="nav" aria-label="Điều hướng chính">
+<a class="brand" href="#trang-chu"><svg><use href="#logo"/></svg><b>Hướng Học</b></a>
+<div class="links"><i class="ind"></i>
+<a href="#trang-chu" data-r="trang-chu"><svg class="i"><use href="#i-home"/></svg><span>Trang chủ</span></a>
+<a href="#dinh-huong" data-r="dinh-huong"><svg class="i"><use href="#i-compass"/></svg><span>Định hướng</span></a>
+<a href="#phuong-phap" data-r="phuong-phap"><svg class="i"><use href="#i-brain"/></svg><span>Phương pháp</span></a>
+<a href="#cach-dung" data-r="cach-dung"><svg class="i"><use href="#i-book"/></svg><span>Cách dùng</span></a>
+</div><i class="bar"></i></nav>
+
+<main>
+<!-- TRANG CHỦ -->
+<div class="page on" id="p-trang-chu">
+<div class="hero">
+<div><h1>Biết mình học để làm gì, rồi học cho đúng cách.</h1>
+<p>Hướng Học giúp bạn đặt mục tiêu rõ ràng, chọn phương pháp đã được nghiên cứu kiểm chứng và giữ nhịp học đều mỗi ngày, mà không cần học nhiều giờ hơn.</p>
+<a class="btn" href="#dinh-huong">Bắt đầu định hướng</a><a class="btn o" href="#cach-dung">Xem cách dùng</a>
+<div class="stats" style="margin-top:26px"><div><b>5</b><span>phương pháp khoa học</span></div><div><b>4</b><span>giai đoạn lộ trình</span></div><div><b>25 phút</b><span>một phiên tập trung</span></div></div></div>
+<div class="stage" aria-hidden="true"><svg class="fl3" style="--d:-34;left:0;top:6%"><use href="#i-target"/></svg><svg class="fl3" style="--d:28;right:2%;top:2%"><use href="#i-clock"/></svg><svg class="fl3" style="--d:40;right:8%;bottom:4%"><use href="#i-loop"/></svg><div class="dev">
+<div class="ly l1"><small>Kế hoạch tuần này</small>
+<svg viewBox="0 0 300 150" width="100%" style="margin-top:14px"><g fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ln)"><path d="M0 130h300M0 90h300M0 50h300"/></g><g fill="var(--acc)"><rect x="12" y="80" width="30" height="50" rx="6"/><rect x="62" y="55" width="30" height="75" rx="6"/><rect x="112" y="68" width="30" height="62" rx="6"/><rect x="162" y="35" width="30" height="95" rx="6"/><rect x="212" y="48" width="30" height="82" rx="6"/><rect x="262" y="18" width="30" height="112" rx="6" opacity=".4"/></g></svg></div>
+<div class="ly l2"><small>Phiên tập trung</small><b>25:00</b><small>Không điện thoại, một việc duy nhất</small></div>
+<div class="ly l3"><b>92%</b><small>ghi nhớ sau ôn lần 3</small></div>
+</div></div></div>
+
+<div class="mq"><div><span>Mục tiêu</span><span>Tập trung</span><span>Ôn tập ngắt quãng</span><span>Tự kiểm tra</span><span>Thói quen</span><span>Mục tiêu</span><span>Tập trung</span><span>Ôn tập ngắt quãng</span><span>Tự kiểm tra</span><span>Thói quen</span></div></div>
+
+<section><h2 class="rv">Ba điều bạn nhận được</h2>
+<div class="grid">
+<div class="card tilt rv"><div class="ico"><svg class="i"><use href="#i-target"/></svg></div><h3>Định hướng rõ ràng</h3><p>Biến mong muốn mơ hồ như “học giỏi hơn” thành mục tiêu đo được, có hạn chót và có lý do để bạn không bỏ cuộc giữa chừng.</p></div>
+<div class="card tilt rv"><div class="ico"><svg class="i"><use href="#i-brain"/></svg></div><h3>Phương pháp có bằng chứng</h3><p>Năm kỹ thuật được nghiên cứu về trí nhớ và sự tập trung ủng hộ, kèm cách làm từng bước và lỗi thường gặp.</p></div>
+<div class="card tilt rv"><div class="ico"><svg class="i"><use href="#i-loop"/></svg></div><h3>Thói quen bền vững</h3><p>Lịch học vừa sức, vòng lặp ôn tập và cách đo tiến bộ hằng tuần để bạn tiến đều thay vì dồn sức rồi kiệt sức.</p></div>
+</div></section>
+
+<section><h2 class="rv">Học là một hành trình có địa hình</h2><p class="rv" style="margin-bottom:26px">Có đoạn bằng phẳng, có đoạn dốc. Điều quan trọng là biết mình đang ở đâu, đích đến ở đâu và còn bao nhiêu sức. Rê chuột vào từng tấm để xem điều mỗi hình muốn nói.</p>
+<div class="grid">
+<figure class="fig rv"><svg viewBox="0 0 200 250"><rect width="200" height="250" fill="var(--acc)" opacity=".14"/><circle cx="142" cy="66" r="34" fill="var(--acc2)" opacity=".85"/><path d="M46 158V104l54-16 54 16v54Z" fill="var(--card)" stroke="var(--acc)" stroke-width="4" stroke-linejoin="round"/><path d="M100 88v70" stroke="var(--acc)" stroke-width="4"/><rect x="28" y="158" width="144" height="14" rx="7" fill="var(--acc)"/><rect x="44" y="186" width="112" height="9" rx="4" fill="var(--acc)" opacity=".35"/></svg><figcaption>Tập trung: một việc, một khoảng thời gian, một nơi yên tĩnh.</figcaption></figure>
+<figure class="fig rv"><svg viewBox="0 0 200 250"><rect width="200" height="250" fill="var(--acc2)" opacity=".14"/><g stroke="var(--acc)" stroke-width="3" fill="none"><path d="M100 125 50 70M100 125 155 60M100 125 40 180M100 125 160 185M50 70 155 60M40 180 160 185"/></g><g fill="var(--acc)"><circle cx="100" cy="125" r="22"/><circle cx="50" cy="70" r="12" opacity=".8"/><circle cx="155" cy="60" r="14" opacity=".8"/><circle cx="40" cy="180" r="10" opacity=".7"/><circle cx="160" cy="185" r="13" opacity=".7"/></g></svg><figcaption>Ghi nhớ: kiến thức bền khi được nối với những điều bạn đã biết.</figcaption></figure>
+<figure class="fig rv"><svg viewBox="0 0 200 250"><rect width="200" height="250" fill="var(--acc)" opacity=".1"/><circle cx="60" cy="60" r="22" fill="var(--acc2)" opacity=".8"/><path d="M0 210 70 110l40 60 35-45 55 85v40H0Z" fill="var(--acc)" opacity=".85"/><path d="M70 110v-34" stroke="var(--ink)" stroke-width="3"/><path d="M70 76h26l-8 9 8 9H70Z" fill="var(--acc2)"/></svg><figcaption>Hành trình: mỗi mốc nhỏ đạt được là một bước lên cao hơn.</figcaption></figure>
+</div></section>
+
+<section><h2 class="rv">Ba tình huống quen thuộc</h2>
+<div class="grid">
+<div class="card rv"><h3>Học dồn trước kỳ thi</h3><p>Bạn thức đến hai giờ sáng, đọc hết giáo trình rồi bước vào phòng thi với cảm giác mơ hồ. Học dồn tạo cảm giác quen mắt chứ chưa phải nhớ thật. Chia nhỏ thành nhiều phiên, ôn theo mốc 1, 3, 7 ngày và ngủ đủ giấc sẽ giữ kiến thức lâu hơn nhiều.</p></div>
+<div class="card rv"><h3>Học mãi không tiến bộ</h3><p>Bạn đọc đi đọc lại, tô màu cả trang nhưng điểm thi thử vẫn đứng yên. Đọc lại tạo cảm giác đã hiểu nhưng ít rèn khả năng nhớ lại. Hãy đóng sách, tự đặt câu hỏi và làm bài, sai ở đâu thì quay lại học đúng chỗ đó.</p></div>
+<div class="card rv"><h3>Hăng hái rồi bỏ dở</h3><p>Tuần đầu bạn học bốn giờ mỗi ngày, đến tuần thứ ba thì ngừng hẳn. Kế hoạch quá tham vọng sẽ cạn năng lượng rất sớm. Hãy bắt đầu ở mức chắc chắn làm được và chỉ tăng thêm khi bạn đã học đều hai tuần liền.</p></div>
+</div></section>
+
+<section><h2 class="rv">Một vòng học gồm bốn việc</h2>
+<div class="tl">
+<div class="card rv"><small>Trước khi học</small><h3>Xác định</h3><p>Viết ra bạn cần đạt gì trong tuần này và vì sao điều đó quan trọng với bạn.</p></div>
+<div class="card rv"><small>Đầu tuần</small><h3>Lên kế hoạch</h3><p>Chia mục tiêu thành các phiên 25 đến 50 phút, xếp vào khung giờ bạn tỉnh táo nhất.</p></div>
+<div class="card rv"><small>Trong lúc học</small><h3>Học chủ động</h3><p>Tự đặt câu hỏi, tự giải thích, tự làm bài thay vì chỉ đọc đi đọc lại.</p></div>
+<div class="card rv"><small>Cuối tuần</small><h3>Ôn và đo</h3><p>Ôn theo khoảng cách 1, 3, 7, 14 ngày rồi so kết quả với mục tiêu để chỉnh tuần sau.</p></div>
+</div></section>
+
+<section class="cta rv"><h2>Bắt đầu bằng một mục tiêu nhỏ</h2><p style="margin-bottom:20px">Mất chưa đến mười phút để có kế hoạch tuần đầu tiên của bạn.</p><a class="btn" href="#cach-dung">Xem hướng dẫn sử dụng</a></section>
+</div>
+
+<!-- ĐỊNH HƯỚNG -->
+<div class="page" id="p-dinh-huong">
+<h1>Định hướng trước, học sau</h1>
+<p style="margin-top:18px;font-size:18px">Học nhiều mà sai hướng tốn công hơn học ít mà đúng hướng. Trang này giúp bạn trả lời ba câu hỏi: học để làm gì, học đến mức nào và học trong bao lâu.</p>
+
+<section><h2 class="rv">Đặt mục tiêu theo năm tiêu chí</h2>
+<div class="grid">
+<div class="card tilt rv"><span class="tag">Cụ thể</span><h3>Nói rõ đích đến</h3><p>Thay “học tiếng Anh” bằng “đạt IELTS 6.5 phần Nghe”.</p></div>
+<div class="card tilt rv"><span class="tag">Đo được</span><h3>Có con số kiểm tra</h3><p>Điểm thi thử, số từ nhớ được, số bài làm đúng mỗi tuần.</p></div>
+<div class="card tilt rv"><span class="tag">Khả thi</span><h3>Vừa sức hiện tại</h3><p>Nhìn vào thời gian rảnh thật của bạn, không phải thời gian lý tưởng.</p></div>
+<div class="card tilt rv"><span class="tag">Liên quan</span><h3>Gắn với điều bạn quan tâm</h3><p>Mục tiêu có lý do cá nhân sẽ giữ động lực lâu hơn mục tiêu bị áp đặt.</p></div>
+<div class="card tilt rv"><span class="tag">Có hạn chót</span><h3>Có ngày kết thúc</h3><p>Ngày cụ thể biến ý định thành cam kết và cho bạn mốc để đánh giá.</p></div>
+</div></section>
+
+<section><h2 class="rv">Lộ trình mười hai tuần</h2>
+<div class="tl">
+<div class="card rv"><small>Tuần 1 đến 2</small><h3>Khảo sát</h3><p>Làm bài kiểm tra đầu vào, ghi lại điểm mạnh, điểm yếu và khung giờ tập trung tốt nhất. Chọn một mục tiêu chính cho cả giai đoạn.</p></div>
+<div class="card rv"><small>Tuần 3 đến 6</small><h3>Xây nền</h3><p>Học các khái niệm cốt lõi bằng Pomodoro và ghi chú Cornell. Mỗi tuần chỉ thêm một thói quen mới để không quá tải.</p></div>
+<div class="card rv"><small>Tuần 7 đến 10</small><h3>Tăng tốc</h3><p>Chuyển sang tự kiểm tra và làm đề. Dành ít nhất một nửa thời gian cho việc nhớ lại thay vì đọc lại.</p></div>
+<div class="card rv"><small>Tuần 11 đến 12</small><h3>Đánh giá và chỉnh</h3><p>Làm bài thi thử trong điều kiện thật, so với bài đầu vào, rồi quyết định giữ, bỏ hoặc nâng cấp từng thói quen.</p></div>
+</div></section>
+
+<section><h2 class="rv">Máy tính thời gian học</h2>
+<div class="card rv"><div class="cal">
+<div><label>Giờ học mỗi ngày: <span id="vh">2</span></label><input id="rh" type="range" min="1" max="8" step=".5" value="2"></div>
+<div><label>Ngày học mỗi tuần: <span id="vd">5</span></label><input id="rd" type="range" min="1" max="7" value="5"></div>
+<div><label>Số tuần: <span id="vw">12</span></label><input id="rw" type="range" min="2" max="52" value="12"></div>
+<div><div class="out" id="tot">120 giờ</div><p id="adv" style="font-size:14px"></p></div></div></div></section>
+
+<section><h2 class="rv">Ưu tiên việc nào trước</h2><p class="rv" style="margin-bottom:20px">Không phải việc nào cũng đáng thời gian như nhau. Chia việc học thành bốn nhóm sẽ giúp bạn thấy rõ nơi nên đặt sức.</p>
+<div class="mx4">
+<div class="card tilt rv"><h3>Làm ngay</h3><p>Quan trọng và gấp, ví dụ bài nộp trong tuần này. Xử lý sớm để không bị dồn.</p></div>
+<div class="card tilt rv"><h3>Lên lịch</h3><p>Quan trọng nhưng chưa gấp: ôn tập, rèn kỹ năng nền. Đây là nơi tiến bộ thật sự đến từ, nên xếp vào lịch cố định.</p></div>
+<div class="card tilt rv"><h3>Giảm bớt</h3><p>Gấp nhưng ít quan trọng, như tin nhắn và thông báo. Gom lại xử lý vào một khung giờ nhất định.</p></div>
+<div class="card tilt rv"><h3>Bỏ qua</h3><p>Không gấp và không quan trọng, như lướt mạng không mục đích. Cắt phần này để lấy lại thời gian.</p></div>
+</div></section>
+
+<section><h2 class="rv">Bốn sai lầm khi định hướng</h2>
+<div class="grid">
+<div class="card rv"><h3>Chọn mục tiêu theo người khác</h3><p>Mục tiêu vay mượn từ bạn bè hay gia đình dễ làm bạn mất động lực khi gặp khó. Hãy hỏi xem điều đó có ý nghĩa gì với chính bạn.</p></div>
+<div class="card rv"><h3>Đặt quá nhiều mục tiêu cùng lúc</h3><p>Mỗi giai đoạn nên có một mục tiêu chính và tối đa hai mục tiêu phụ. Sức chú ý bị chia nhỏ sẽ làm tiến độ chậm lại.</p></div>
+<div class="card rv"><h3>Không có mốc kiểm tra</h3><p>Nếu không đo, bạn chỉ có cảm giác tiến bộ. Hãy hẹn sẵn một bài kiểm tra ngắn mỗi tuần và ghi lại điểm.</p></div>
+<div class="card rv"><h3>Bỏ qua nghỉ ngơi</h3><p>Trí nhớ được củng cố trong lúc ngủ. Ngủ khoảng bảy đến chín giờ mỗi đêm thường hiệu quả hơn thức thêm hai giờ để học.</p></div>
+</div></section>
+
+<section><h2 class="rv">Năm câu hỏi để tự soi</h2>
+<div class="grid">
+<div class="card rv"><h3>Vì sao mình học?</h3><p>Nếu câu trả lời chỉ là “vì phải học”, hãy tìm thêm một lý do của riêng bạn.</p></div>
+<div class="card rv"><h3>Khi nào mình tỉnh táo nhất?</h3><p>Xếp việc khó nhất vào giờ đó, việc nhẹ vào giờ còn lại.</p></div>
+<div class="card rv"><h3>Điều gì hay làm mình xao nhãng?</h3><p>Gọi tên nguồn gây xao nhãng rồi đặt nó ra xa tầm tay.</p></div>
+<div class="card rv"><h3>Mình đã biết gì rồi?</h3><p>Làm kiểm tra nhanh để khỏi tốn thời gian học lại điều đã nắm.</p></div>
+<div class="card rv"><h3>Bao giờ mình đánh giá lại?</h3><p>Hẹn sẵn một ngày mỗi tuần để xem tiến bộ và chỉnh kế hoạch.</p></div>
+</div></section>
+</div>
+
+<!-- PHƯƠNG PHÁP -->
+<div class="page" id="p-phuong-phap">
+<h1>Năm phương pháp học có cơ sở khoa học</h1>
+<p style="margin-top:18px;font-size:18px">Chọn một phương pháp, dùng đủ hai tuần rồi mới đánh giá. Phối hợp nhiều phương pháp chỉ có ích khi từng phương pháp đã thành thói quen.</p>
+
+<section><div class="tabs" id="tabs"><button class="on">Pomodoro</button><button>Nhớ lại chủ động</button><button>Ôn ngắt quãng</button><button>Kỹ thuật Feynman</button><button>Ghi chú Cornell</button></div>
+<div class="card">
+<div class="pn on"><h3>Pomodoro: tập trung theo từng nhịp</h3><p>Học 25 phút liền, nghỉ 5 phút; sau bốn nhịp thì nghỉ dài 15 đến 30 phút. Nhịp ngắn giúp bạn bắt đầu dễ hơn và tránh kiệt sức.</p><ul><li>Chọn một việc duy nhất cho mỗi nhịp và viết nó ra giấy.</li><li>Trong 25 phút, ghi mọi ý định xao nhãng ra lề rồi xử lý sau.</li><li>Lỗi thường gặp: dùng giờ nghỉ để lướt mạng xã hội, khiến đầu óc không được nghỉ thật.</li></ul></div>
+<div class="pn"><h3>Nhớ lại chủ động: đóng sách rồi tự hỏi</h3><p>Kéo thông tin ra khỏi trí nhớ khiến nó bền hơn việc đọc lại nhiều lần. Đây là phương pháp mang lại hiệu quả ghi nhớ cao nhất trong nhiều nghiên cứu.</p><ul><li>Đọc một phần, đóng sách, viết ra mọi điều bạn nhớ.</li><li>Mở sách đối chiếu và tô những chỗ còn thiếu.</li><li>Lỗi thường gặp: nhìn đáp án quá sớm khi chưa kịp cố nhớ.</li></ul></div>
+<div class="pn"><h3>Ôn ngắt quãng: ôn đúng lúc sắp quên</h3><p>Trí nhớ giảm nhanh nhất ngay sau khi học. Ôn lại vào các mốc 1, 3, 7, 14 và 30 ngày giúp kiến thức chuyển dần sang trí nhớ dài hạn.</p><ul><li>Ghi ngày học vào thẻ hoặc lịch rồi đặt nhắc cho các mốc ôn.</li><li>Mỗi lần ôn chỉ mất vài phút, ưu tiên phần bạn trả lời sai.</li><li>Lỗi thường gặp: dồn tất cả ôn tập vào đêm trước kỳ thi.</li></ul></div>
+<div class="pn"><h3>Kỹ thuật Feynman: giải thích như dạy người khác</h3><p>Nếu bạn không giải thích được bằng lời đơn giản, nghĩa là bạn chưa hiểu thật. Kỹ thuật này làm lộ ngay chỗ hổng kiến thức.</p><ul><li>Chọn một khái niệm và giải thích như cho một học sinh nhỏ hơn bạn.</li><li>Chỗ nào vấp hoặc phải dùng thuật ngữ, quay lại tài liệu học tiếp.</li><li>Lỗi thường gặp: chép lại nguyên văn sách thay vì diễn đạt bằng lời của mình.</li></ul></div>
+<div class="pn"><h3>Ghi chú Cornell: ghi để ôn được ngay</h3><p>Chia trang giấy làm ba vùng: ghi chú bên phải, từ khóa và câu hỏi bên trái, tóm tắt ở dưới cùng. Cấu trúc này biến ghi chú thành bộ đề tự kiểm tra.</p><ul><li>Trong giờ học, chỉ ghi ý chính vào vùng ghi chú.</li><li>Sau giờ học, viết câu hỏi vào cột trái rồi tóm tắt ở dưới.</li><li>Lỗi thường gặp: chép quá nhiều chữ mà không có câu hỏi ôn tập.</li></ul></div>
+</div></section>
+
+<section><h2 class="rv">Thử một nhịp Pomodoro</h2>
+<div class="card pomo rv"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" stroke="var(--ln)"/><circle id="ring" cx="60" cy="60" r="54" stroke="var(--acc)" stroke-dasharray="339.3" stroke-dashoffset="0"/></svg>
+<div><div id="tm">25:00</div><p style="margin-bottom:12px" id="tmsg">Chọn một việc duy nhất rồi bấm bắt đầu.</p><button class="btn" id="go">Bắt đầu</button><button class="btn o" id="rs">Đặt lại</button></div></div></section>
+
+<section><h2 class="rv">Chọn phương pháp theo loại kiến thức</h2>
+<div class="mx4">
+<div class="card tilt rv"><h3>Khái niệm, lý thuyết</h3><p>Dùng kỹ thuật Feynman kết hợp ghi chú Cornell. Giải thích bằng lời của bạn rồi chuyển thành câu hỏi ôn.</p></div>
+<div class="card tilt rv"><h3>Từ vựng, công thức, sự kiện</h3><p>Dùng thẻ ghi nhớ với ôn ngắt quãng. Mặt trước là câu hỏi, mặt sau là đáp án, ôn theo mốc 1, 3, 7, 14 ngày.</p></div>
+<div class="card tilt rv"><h3>Bài tập, kỹ năng giải</h3><p>Dùng nhớ lại chủ động: làm đề không nhìn đáp án, chấm xong ghi lại lỗi và làm lại đúng dạng bài sai.</p></div>
+<div class="card tilt rv"><h3>Việc khó bắt đầu</h3><p>Dùng Pomodoro. Chỉ cần cam kết 25 phút đầu tiên, phần lớn thời gian bạn sẽ tiếp tục sau khi vào nhịp.</p></div>
+</div></section>
+
+<section><h2 class="rv">Lịch mẫu một tuần</h2>
+<div class="card rv"><ul style="padding-left:20px;color:var(--mut)"><li><b>Thứ hai:</b> học nội dung mới, hai nhịp Pomodoro, ghi chú Cornell.</li><li><b>Thứ ba:</b> học nội dung mới và ôn bài hôm qua (mốc ngày 1).</li><li><b>Thứ tư:</b> làm bài tập bằng nhớ lại chủ động, ghi lại các lỗi.</li><li><b>Thứ năm:</b> ôn nội dung thứ hai (mốc ngày 3) và giải thích bằng Feynman.</li><li><b>Thứ sáu:</b> làm đề ngắn có bấm giờ, chấm và phân tích lỗi.</li><li><b>Thứ bảy:</b> ôn tổng hợp (mốc ngày 7), dọn lại thẻ ghi nhớ.</li><li><b>Chủ nhật:</b> nghỉ ngơi, đánh giá tuần và lên kế hoạch tuần sau trong 15 phút.</li></ul></div></section>
+
+<section><h2 class="rv">Đường cong quên và tác dụng của việc ôn</h2>
+<div class="card rv"><svg viewBox="0 0 420 200" width="100%" role="img" aria-label="Đường cong quên giảm nhanh nếu không ôn, và được kéo lên mỗi lần ôn">
+<path d="M10 20C60 120 140 150 410 175" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 6" opacity=".6"/>
+<path d="M10 20C40 90 70 110 100 122L100 32C140 92 170 112 220 126L220 44C280 88 320 102 410 112" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round"/>
+<g fill="var(--ink)" font-size="12"><text x="104" y="22">Ôn lần 1</text><text x="224" y="34">Ôn lần 2</text><text x="250" y="168" fill="var(--mut)">Không ôn: quên dần</text></g></svg>
+<p style="margin-top:10px">Mỗi lần ôn đúng lúc, đường nhớ được kéo lên cao hơn và giảm chậm hơn lần trước.</p></div></section>
+</div>
+
+<!-- CÁCH DÙNG -->
+<div class="page" id="p-cach-dung">
+<h1>Cách sử dụng Hướng Học</h1>
+<p style="margin-top:18px;font-size:18px">Bạn không cần đọc hết mọi trang. Làm theo năm bước dưới đây và bạn sẽ có kế hoạch học đầu tiên trong buổi hôm nay.</p>
+
+<section><div class="tl">
+<div class="card tilt rv"><small>Bước 1</small><h3>Vào trang Định hướng</h3><p>Viết mục tiêu theo năm tiêu chí và dùng máy tính thời gian để biết tổng số giờ bạn có thể dành ra.</p></div>
+<div class="card tilt rv"><small>Bước 2</small><h3>Chọn một phương pháp</h3><p>Sang trang Phương pháp, đọc cả năm thẻ rồi chọn đúng một phương pháp để thử trong hai tuần.</p></div>
+<div class="card tilt rv"><small>Bước 3</small><h3>Lên lịch tuần</h3><p>Xếp các phiên 25 phút vào khung giờ tỉnh táo nhất. Bắt đầu bằng 3 đến 4 phiên mỗi ngày.</p></div>
+<div class="card tilt rv"><small>Bước 4</small><h3>Học và ôn theo mốc</h3><p>Học bằng phương pháp đã chọn, sau đó ôn lại vào ngày 1, 3, 7 và 14 sau lần học đầu.</p></div>
+<div class="card tilt rv"><small>Bước 5</small><h3>Đánh giá cuối tuần</h3><p>So số phiên đã làm với kế hoạch và kết quả tự kiểm tra với mục tiêu. Giữ cái hiệu quả, bỏ cái không.</p></div>
+</div></section>
+
+<section><h2 class="rv">Danh sách bắt đầu nhanh</h2>
+<div class="card rv"><div class="pb"><i id="pbi"></i></div><p id="pbt" style="margin-bottom:8px">Đã xong 0/5 việc</p>
+<label class="ck"><input type="checkbox"><span>Viết một mục tiêu theo năm tiêu chí</span></label>
+<label class="ck"><input type="checkbox"><span>Tính tổng số giờ học khả thi của mình</span></label>
+<label class="ck"><input type="checkbox"><span>Chọn một phương pháp để thử trong hai tuần</span></label>
+<label class="ck"><input type="checkbox"><span>Xếp ít nhất ba phiên 25 phút vào lịch tuần này</span></label>
+<label class="ck"><input type="checkbox"><span>Đặt nhắc cho buổi đánh giá cuối tuần</span></label></div></section>
+
+<section><h2 class="rv">Bốn mẹo giữ nhịp</h2>
+<div class="mx4">
+<div class="card tilt rv"><h3>Gắn vào thói quen có sẵn</h3><p>Học ngay sau bữa sáng hoặc sau khi tan học. Việc đã có sẵn trong ngày sẽ nhắc bạn bắt đầu.</p></div>
+<div class="card tilt rv"><h3>Chuẩn bị từ tối hôm trước</h3><p>Để sẵn sách, giấy và ghi rõ việc đầu tiên của ngày mai. Bắt đầu càng ít vướng, bạn càng dễ làm.</p></div>
+<div class="card tilt rv"><h3>Thưởng cho mốc nhỏ</h3><p>Sau mỗi tuần đạt kế hoạch, tự cho mình một phần thưởng nhỏ. Cảm giác hoàn thành giúp thói quen bền hơn.</p></div>
+<div class="card tilt rv"><h3>Học cùng người khác</h3><p>Hẹn một người bạn cùng báo cáo tiến độ mỗi tuần, hoặc thay phiên giải thích bài cho nhau.</p></div>
+</div></section>
+
+<section><h2 class="rv">Câu hỏi thường gặp</h2>
+<div class="rv"><details><summary>Mình chỉ có 1 giờ mỗi ngày thì có đủ không?</summary><p>Đủ nếu bạn dùng thời gian đó cho nhớ lại chủ động và ôn ngắt quãng. Một giờ tập trung hiệu quả hơn ba giờ vừa học vừa xao nhãng.</p></details>
+<details><summary>Nên dùng nhiều phương pháp cùng lúc không?</summary><p>Hãy bắt đầu với một. Khi nó đã thành thói quen sau khoảng hai tuần, bạn thêm phương pháp thứ hai.</p></details>
+<details><summary>Mình hay bỏ dở giữa chừng, phải làm sao?</summary><p>Giảm kế hoạch xuống mức bạn chắc chắn làm được, ví dụ một phiên 25 phút mỗi ngày, rồi tăng dần sau mỗi tuần đạt mục tiêu.</p></details>
+<details><summary>Bao lâu thì thấy kết quả?</summary><p>Cảm giác tập trung thường cải thiện sau một đến hai tuần. Kết quả điểm số rõ hơn sau bốn đến sáu tuần nếu bạn ôn đều.</p></details>
+<details><summary>Có dùng được trên điện thoại không?</summary><p>Có. Trên màn hình nhỏ, thanh điều hướng gọn lại thành các biểu tượng nhưng vẫn giữ đủ bốn trang.</p></details></div></section>
+</div>
+</main>
+
+<footer><div class="fi">
+<div><a class="fl" href="#trang-chu"><svg><use href="#logo"/></svg>Hướng Học</a><p style="margin-top:12px;font-size:15px">Định hướng rõ, học đúng cách, nhớ lâu hơn.</p></div>
+<div><h4>Khám phá</h4><a href="#trang-chu">Trang chủ</a><a href="#dinh-huong">Định hướng</a><a href="#phuong-phap">Phương pháp</a><a href="#cach-dung">Cách dùng</a></div>
+<div><h4>Phương pháp</h4><a href="#phuong-phap">Pomodoro</a><a href="#phuong-phap">Nhớ lại chủ động</a><a href="#phuong-phap">Ôn ngắt quãng</a></div>
+<div><h4>Bắt đầu</h4><a href="#dinh-huong">Đặt mục tiêu</a><a href="#cach-dung">Danh sách nhanh</a><a href="#cach-dung">Câu hỏi thường gặp</a></div>
+</div><div class="cp">© 2026 Hướng Học. Nội dung mang tính tham khảo cho việc tự học.</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
+const routes=['trang-chu','dinh-huong','phuong-phap','cach-dung'];
+const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){e.target.style.transitionDelay=(i%4)*90+'ms';e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+function ind(){const a=$('.links a.act'),n=$('.ind');if(a){n.style.width=a.offsetWidth+'px';n.style.transform='translateX('+a.offsetLeft+'px)'}}
+function route(){let h=location.hash.slice(1);if(!routes.includes(h))h='trang-chu';
+$$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
+$$('.links a').forEach(a=>a.classList.toggle('act',a.dataset.r===h));
+scrollTo({top:0,behavior:'instant'});$$('.page.on .rv:not(.in)').forEach(e=>io.observe(e));ind();onScroll()}
+addEventListener('hashchange',route);addEventListener('resize',ind);
+let last=0;
+function onScroll(){const y=scrollY,m=Math.max(R.scrollHeight-innerHeight,1),p=Math.min(y/m,1);
+R.style.setProperty('--p',p.toFixed(4));R.style.setProperty('--h',(168+p*120).toFixed(1));R.style.setProperty('--hp',Math.min(y/650,1).toFixed(3));
+const n=$('#nav');n.classList.toggle('s',y>40);n.style.setProperty('--v',Math.max(-14,Math.min(14,(y-last)*.25)));last=y;clearTimeout(onScroll.t);onScroll.t=setTimeout(()=>n.style.setProperty('--v',0),140)}
+addEventListener('scroll',onScroll,{passive:true});
+/* cursor = logo */
+if(matchMedia('(pointer:fine)').matches){R.classList.add('fine');
+let x=-50,y=-50,cx=-50,cy=-50,rx=-50,ry=-50,sc=1,lt=0;const c=$('#cur'),rg=$('#ring');
+addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;R.style.setProperty('--mx',((x/innerWidth-.5)*2).toFixed(3));R.style.setProperty('--my',((y/innerHeight-.5)*2).toFixed(3));
+const T=e.target,t=T.closest('a,button,summary,input,label,.fig'),k0=T.closest('.tilt,.card'),tx=T.closest('p,h1,h2,h3,li,small');sc=t?.42:k0?.55:tx?.75:1;rg.className=t?'h':k0?'k':tx?'t':'';
+const cd=T.closest('.card');if(cd){const r=cd.getBoundingClientRect();cd.style.setProperty('--gx',x-r.left+'px');cd.style.setProperty('--gy',y-r.top+'px')}
+if(e.timeStamp-lt>45){lt=e.timeStamp;spark(x,y,1)}
+const k=e.target.closest&&e.target.closest('.tilt');if(tl&&tl!==k){tl.style.transform='';tl.style.transition='transform .5s'}
+if(k){tl=k;const r=k.getBoundingClientRect(),px=(x-r.left)/r.width-.5,py=(y-r.top)/r.height-.5;k.style.transition='transform .1s';k.style.transform='perspective(700px) rotateX('+(-py*12)+'deg) rotateY('+(px*14)+'deg) translateZ(12px)'}});
+let tl=null;
+addEventListener('pointerdown',()=>{sc=.7;spark(x,y,9)});addEventListener('pointerup',()=>sc=1);
+function spark(a,b,n){for(let i=0;i<n;i++){const s=document.createElement('i');s.className='tr';s.style.left=a-4+'px';s.style.top=b-4+'px';
+if(n>1){const g=i/n*6.283;s.style.setProperty('--dx',Math.cos(g)*46+'px');s.style.setProperty('--dy',Math.sin(g)*46+'px')}
+document.body.appendChild(s);s.onanimationend=()=>s.remove()}}
+(function loop(){cx+=(x-cx)*.24;cy+=(y-cy)*.24;const rot=Math.max(-40,Math.min(40,(x-cx)*1.6));
+c.style.transform='translate('+cx+'px,'+cy+'px) translate(-50%,-50%) rotate('+rot+'deg) scale('+sc+')';rx+=(x-rx)*.12;ry+=(y-ry)*.12;rg.style.transform='translate('+rx+'px,'+ry+'px) translate(-50%,-50%)';requestAnimationFrame(loop)})()}
+/* calculator */
+function calc(){const h=+$('#rh').value,d=+$('#rd').value,w=+$('#rw').value,t=h*d*w;
+$('#vh').textContent=h;$('#vd').textContent=d;$('#vw').textContent=w;$('#tot').textContent=Math.round(t)+' giờ';
+$('#adv').textContent=h>5?'Hơn 5 giờ mỗi ngày dễ gây kiệt sức, hãy chia thành nhiều phiên có nghỉ.':d<4?'Học dưới 4 ngày mỗi tuần sẽ khó giữ trí nhớ, hãy thêm các buổi ôn ngắn.':'Mức này vừa sức. Giữ ổn định quan trọng hơn tăng thêm giờ.'}
+['rh','rd','rw'].forEach(i=>$('#'+i).addEventListener('input',calc));calc();
+/* tabs */
+$$('#tabs button').forEach((b,i)=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.pn').forEach((p,j)=>p.classList.toggle('on',i===j))});
+/* pomodoro */
+let T=1500,iv=null;const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function draw(){$('#tm').textContent=fmt(T);$('#ring').style.strokeDashoffset=339.3*(1-T/1500)}
+$('#go').onclick=function(){if(iv){clearInterval(iv);iv=null;this.textContent='Tiếp tục';return}
+this.textContent='Tạm dừng';$('#tmsg').textContent='Đang tập trung, ghi ý nghĩ xao nhãng ra giấy.';
+iv=setInterval(()=>{T--;draw();if(T<=0){clearInterval(iv);iv=null;$('#go').textContent='Bắt đầu';$('#tmsg').textContent='Xong một nhịp. Nghỉ 5 phút nhé.';T=1500}},1000)};
+$('#rs').onclick=()=>{clearInterval(iv);iv=null;T=1500;draw();$('#go').textContent='Bắt đầu';$('#tmsg').textContent='Chọn một việc duy nhất rồi bấm bắt đầu.'};
+/* chữ tách ký tự */
+$$('h1,h2').forEach(h=>{let i=0;h.setAttribute('aria-label',h.textContent);const w=h.textContent.split(' ');h.textContent='';w.forEach(s=>{const o=document.createElement('span');o.className='wd';o.setAttribute('aria-hidden','true');[...s].forEach(ch=>{const q=document.createElement('span');q.className='ch';q.style.setProperty('--i',i++);q.textContent=ch;o.appendChild(q)});h.appendChild(o);h.appendChild(document.createTextNode(' '))})});
+/* nền hạt nối dây */
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cv=$('#bg'),g=cv.getContext('2d');let W,H,P=[],mx=-999,my=-999;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(80,Math.floor(W*H/16000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,r:1.5+Math.random()*2}))}
+addEventListener('resize',rs);addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});rs();let sy=scrollY;
+(function f(){g.clearRect(0,0,W,H);const hu=R.style.getPropertyValue('--h')||168,ds=(scrollY-sy)*.6;sy=scrollY;
+P.forEach((a,i)=>{const dx=a.x-mx,dy=a.y-my,d=Math.hypot(dx,dy);if(d<130){a.x+=dx/d*1.6;a.y+=dy/d*1.6}a.x+=a.vx;a.y+=a.vy-ds*a.r*.15;if(a.x<0)a.x=W;if(a.x>W)a.x=0;if(a.y<0)a.y=H;if(a.y>H)a.y=0;
+for(let j=i+1;j<P.length;j++){const b=P[j],e=Math.hypot(a.x-b.x,a.y-b.y);if(e<120){g.strokeStyle='hsla('+hu+',65%,40%,'+(.22*(1-e/120))+')';g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
+g.fillStyle='hsla('+hu+',70%,40%,.55)';g.beginPath();g.arc(a.x,a.y,a.r,0,6.283);g.fill()});requestAnimationFrame(f)})()})();
+/* checklist */
+$$('.ck input').forEach(c=>c.onchange=()=>{const n=$$('.ck input:checked').length;$('#pbi').style.width=n*20+'%';$('#pbt').textContent='Đã xong '+n+'/5 việc'+(n===5?'. Bạn đã sẵn sàng bắt đầu.':'')});
+route();
+</script>
+</body>
+</html>
